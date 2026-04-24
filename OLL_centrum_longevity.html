@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrum Originway Longevity — OLL</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #1A2820;
+    --ink-60:     #1A282099;
+    --ink-20:     #1A282033;
+    --sage:       #2D6A5A;
+    --sage-light: #4CAF82;
+    --gold:       #C9A84C;
+    --gold-pale:  #F0D9A0;
+    --cream:      #F8F5EF;
+    --white:      #FFFFFF;
+    --border:     #D4E0D8;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans:  'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--sage);
+    padding: 80px 64px 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: 0; bottom: 0;
+    width: 120px;
+    background: var(--sage);
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+    z-index: 2;
+  }
+
+  .hero-right {
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right-inner {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, transparent 40%, rgba(26,40,32,0.85) 100%),
+      url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1200&q=80') center/cover no-repeat;
+  }
+  .hero-right-text {
+    position: absolute;
+    bottom: 64px;
+    right: 64px;
+    left: 64px;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 300;
+    line-height: 1.12;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .hero-body {
+    color: rgba(255,255,255,0.72);
+    font-size: 15px;
+    max-width: 360px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-pale); transform: translateX(3px); }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .hero-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .hero-quote-attr {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat {
+    padding: 36px 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 72px; }
+  .section-narrow { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+  .section-body {
+    font-size: 16px;
+    color: var(--ink-60);
+    max-width: 640px;
+    line-height: 1.8;
+  }
+
+  /* ── WHAT IS COL ── */
+  .what-is {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .what-is-text {
+    padding: 100px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .what-is-visual {
+    background: var(--sage);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+  .what-is-visual p {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+  .what-is-visual p strong {
+    color: var(--gold-pale);
+    font-weight: 400;
+  }
+  .what-is-text p {
+    margin-bottom: 20px;
+    color: var(--ink-60);
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+  .what-is-text p:last-child { margin-bottom: 0; }
+
+  /* ── PROGRAM SYNERGY ── */
+  .synergy {
+    background: var(--cream);
+    padding: 100px 72px;
+  }
+  .synergy-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 72px;
+    align-items: end;
+  }
+  .synergy-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .step {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+  }
+  .step-num {
+    font-family: var(--font-serif);
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .step-title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+  }
+  .step-body {
+    font-size: 14.5px;
+    color: var(--ink-60);
+    line-height: 1.75;
+  }
+  .step-connector {
+    position: absolute;
+    top: 50%; right: -18px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+    z-index: 10;
+  }
+  .step-connector::after {
+    content: '';
+    position: absolute;
+    right: -4px; top: -3px;
+    width: 7px; height: 7px;
+    border-top: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  .step:last-child .step-connector { display: none; }
+
+  /* ── OFFERINGS ── */
+  .offerings {
+    background: var(--ink);
+    padding: 100px 72px;
+  }
+  .offerings .section-title { color: var(--white); }
+  .offerings .section-label { color: var(--gold); }
+  .offerings .section-body { color: rgba(255,255,255,0.55); max-width: 520px; margin-bottom: 64px; }
+
+  .offering-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+  .offering-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 40px 36px;
+    transition: background 0.25s;
+  }
+  .offering-card:hover { background: rgba(255,255,255,0.08); }
+  .offering-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .offering-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; }
+  .offering-title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .offering-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+  }
+  .offering-wide {
+    grid-column: span 3;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .offering-wide-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .offering-wide-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+  .offering-wide-text strong { color: var(--gold-pale); font-weight: 400; }
+
+  /* ── TURNUSY ── */
+  .turnusy {
+    background: var(--white);
+    padding: 100px 72px;
+  }
+  .turnusy-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 64px;
+    align-items: end;
+  }
+  .turnus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .turnus-card {
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .turnus-card:hover {
+    border-color: var(--sage-light);
+    box-shadow: 0 8px 32px rgba(45,106,90,0.08);
+  }
+  .turnus-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: rgba(76,175,130,0.1);
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .turnus-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .turnus-desc {
+    font-size: 14px;
+    color: var(--ink-60);
+    line-height: 1.75;
+  }
+  .turnus-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--sage-light);
+    transition: width 0.3s;
+  }
+  .turnus-card:hover::after { width: 100%; }
+
+  /* ── OPEN ACCESS ── */
+  .open-access {
+    background: var(--cream);
+    padding: 100px 72px;
+  }
+  .open-access-inner {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .access-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .access-card {
+    background: var(--white);
+    border-left: 3px solid var(--sage-light);
+    padding: 24px 28px;
+  }
+  .access-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .access-card-text {
+    font-size: 14px;
+    color: var(--ink-60);
+    line-height: 1.7;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--sage);
+    padding: 100px 72px;
+    text-align: center;
+  }
+  .cta-section .section-label { color: var(--gold-pale); }
+  .cta-section .section-title { color: var(--white); margin: 0 auto 20px; max-width: 640px; }
+  .cta-section .section-body { color: rgba(255,255,255,0.65); margin: 0 auto 48px; }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    cursor: pointer;
+    background: transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  /* ── FOOTER NOTE ── */
+  .footer-note {
+    background: var(--ink);
+    padding: 32px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-note span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-rule {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 28px 0;
+  }
+
+  @media (max-width: 900px) {
+    .hero, .what-is, .synergy-header, .turnusy-header, .open-access-inner { grid-template-columns: 1fr; }
+    .hero-left::after { display: none; }
+    .offering-grid { grid-template-columns: 1fr; }
+    .offering-wide { grid-column: span 1; grid-template-columns: 1fr; }
+    .synergy-steps { grid-template-columns: 1fr; }
+    .turnus-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    section, .what-is-text, .what-is-visual, .offerings, .turnusy, .open-access, .synergy { padding: 64px 28px; }
+    .footer-note { flex-direction: column; gap: 8px; padding: 24px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="eyebrow">Centrum Originway Longevity</div>
+    <h1 class="hero-title">
+      Twoje zdrowie<br>zarządzane <em>systemowo</em>,<br>nie przypadkowo
+    </h1>
+    <p class="hero-body">
+      Centrum Longevity to nie kolejna siłownia ani gabinet zabiegowy.
+      To środowisko terapeutyczne zaprojektowane wokół Twojego indywidualnego
+      planu zdrowotnego — opracowanego przez lekarzy, realizowanego każdego dnia.
+    </p>
+    <a href="#synergy" class="btn-primary">
+      Jak to działa
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner"></div>
+    <div class="hero-right-text">
+      <p class="hero-quote">
+        „Longevity to nie dodatek do życia.<br>To jego fundament."
+      </p>
+      <p class="hero-quote-attr">— Originway Longevity Living</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">plany oparte na diagnostyce</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">nadzór i wsparcie</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">obszarów terapeutycznych</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1</div>
+    <div class="stat-label">zintegrowany program zdrowotny</div>
+  </div>
+</div>
+
+<!-- ═══ CZYM JEST COL ═══ -->
+<div class="what-is" style="padding:0">
+  <div class="what-is-text">
+    <p class="section-label">Czym jest COL</p>
+    <h2 class="section-title">Centrum zbudowane<br>wokół <em>Ciebie</em></h2>
+    <div class="gold-rule"></div>
+    <p>
+      Centrum Originway Longevity (COL) to przestrzeń terapeutyczna i wellness działająca
+      w ramach każdego obiektu mieszkań serwisowanych Originway. Powstała z jednego założenia:
+      kompleksowa opieka zdrowotna powinna być dostępna tam, gdzie mieszkasz — nie w osobnym
+      budynku, na liście oczekujących.
+    </p>
+    <p>
+      COL nie jest ośrodkiem rekreacyjnym. Każda aktywność, terapia i zabieg, z którego korzystasz,
+      wynika bezpośrednio z Twojego planu zdrowotnego przygotowanego przez lekarzy
+      MediSpace-Originway Longevity. Nic tu nie jest przypadkowe.
+    </p>
+    <p>
+      Jednocześnie COL jest otwarte — jeśli mieszkasz w pobliżu, możesz korzystać
+      z centrum na podstawie karty dostępu, tak jak z każdej nowoczesnej placówki zdrowotnej.
+    </p>
+  </div>
+  <div class="what-is-visual">
+    <p>
+      W odróżnieniu od tradycyjnych klinik i gabinetów, COL integruje
+      <strong>diagnostykę, zalecenia lekarskie i codzienną praktykę zdrowotną</strong>
+      w jednym miejscu — bez przerw, bez rozbieżności, bez tracenia wyników między
+      kolejnymi wizytami.
+    </p>
+    <p>
+      To środowisko, w którym Twój plan zdrowotny jest żywy —
+      realizowany codziennie przez specjalistów, którzy wiedzą, skąd zaczynasz
+      i dokąd zmierzasz.
+    </p>
+    <a href="#turnusy" class="btn-primary" style="width:fit-content">
+      Zobacz ofertę turnusów
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ SYNERGIA Z MOL ═══ -->
+<section class="synergy" id="synergy">
+  <div class="synergy-header">
+    <div>
+      <p class="section-label">Program Medical Longevity</p>
+      <h2 class="section-title">Od diagnozy<br>do <em>działania</em></h2>
+    </div>
+    <div>
+      <p class="section-body">
+        COL jest bezpośrednim przedłużeniem programu medycznego realizowanego przez
+        MediSpace-Originway Longevity (MOL) — spółkę lekarską specjalizującą się
+        w medycynie długowieczności opartej na aktualnych wynikach badań naukowych.
+        To MOL opracowuje Twój plan. COL go realizuje.
+      </p>
+    </div>
+  </div>
+  <div class="synergy-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Diagnostyka MOL</div>
+      <div class="step-body">
+        Pełne badania laboratoryjne i funkcjonalne, analiza biomarkerów starzenia,
+        konsylium lekarskie. Otrzymujesz rzetelny obraz swojego stanu zdrowia —
+        nie ogólny, ale precyzyjny.
+      </div>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Indywidualny plan zdrowotny</div>
+      <div class="step-body">
+        Na podstawie wyników lekarze MOL opracowują Twój program:
+        zakres aktywności fizycznej, terapie, suplementację, dietę
+        i harmonogram kontroli. Żadnych gotowych szablonów.
+      </div>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Realizacja w COL</div>
+      <div class="step-body">
+        Centrum wdraża Twój plan w codziennej praktyce. Fizjoterapeuci,
+        terapeuci i instruktorzy znają Twój protokół i pracują zgodnie z nim.
+        Regularne pomiary weryfikują postęp.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OFERTA / ZAKRESY ═══ -->
+<section class="offerings" id="oferta">
+  <div class="section-label">Co oferujemy</div>
+  <h2 class="section-title">Zakres terapeutyczny</h2>
+  <p class="section-body">
+    COL łączy sprawdzone technologie rehabilitacyjne i wellness z indywidualnym
+    planem zdrowotnym. Poniższe obszary są dostępne w każdym centrum,
+    dobierane zgodnie z zaleceniami lekarskimi.
+  </p>
+
+  <div class="offering-grid">
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="offering-title">Aktywność fizyczna</div>
+      <div class="offering-body">
+        Treningi funkcjonalne, siłowe i kardio prowadzone przez certyfikowanych
+        instruktorów zgodnie z protokołem MOL. Program dostosowany do wydolności
+        i celów zdrowotnych.
+      </div>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="offering-title">Fizjoterapia i rehabilitacja</div>
+      <div class="offering-body">
+        Terapie manualne, praca z powięzią, kinezyterapia. Wsparcie
+        w profilaktyce upadków, po leczeniu onkologicznym i chorobach
+        układu krążenia.
+      </div>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="offering-title">Terapie regeneracyjne</div>
+      <div class="offering-body">
+        Krioterapia, terapia PEMF, fototerapia, komory tlenowe i inne urządzenia
+        wspierające regenerację komórkową i redukcję stanów zapalnych —
+        dobierane indywidualnie.
+      </div>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <div class="offering-title">Zarządzanie stresem</div>
+      <div class="offering-body">
+        Treningi oddechowe, biofeedback, techniki mindfulness. Wspierają
+        regulację układu nerwowego, poprawę snu i redukcję kortyzolu —
+        kluczowych markerów tempa starzenia.
+      </div>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="offering-title">Żywienie i dietetyka</div>
+      <div class="offering-body">
+        Konsultacje dietetyczne powiązane z wynikami badań metabolicznych.
+        W obiektach mieszkań serwisowanych — dietetyczne wyżywienie
+        wpisane w plan zdrowotny jako element terapii.
+      </div>
+    </div>
+    <div class="offering-card">
+      <div class="offering-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="offering-title">Monitoring i kontrole</div>
+      <div class="offering-body">
+        Regularne pomiary biometryczne, ocena postępów względem celów
+        z planu zdrowotnego MOL. Wyniki trafiają bezpośrednio do lekarza
+        prowadzącego i aktualizują program.
+      </div>
+    </div>
+  </div>
+
+  <div class="offering-wide" style="margin-top:2px">
+    <div class="offering-wide-label">Concierge medyczny</div>
+    <div class="offering-wide-text">
+      Jeśli w trakcie uczestnictwa w programie COL pojawi się problem zdrowotny wymagający specjalistycznej interwencji —
+      <strong>concierge medyczny MOL kieruje Cię bezpośrednio do właściwego specjalisty</strong>, w sieci MediSpace
+      lub poza nią. Nie szukasz lekarza sam. System działa za Ciebie.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TURNUSY ═══ -->
+<section class="turnusy" id="turnusy">
+  <div class="turnusy-header">
+    <div>
+      <p class="section-label">Turnusy pobytowe</p>
+      <h2 class="section-title">Intensywna terapia<br>w <em>wybranym czasie</em></h2>
+    </div>
+    <div>
+      <p class="section-body">
+        COL współpracuje z pensjonatami i hotelami uzdrowiskowymi w Polsce, przekształcając
+        ich przestrzeń SPA w certyfikowane centrum terapeutyczne. To odpowiedź na realny
+        problem sezonowości — i szansa na pobyt zdrowotny dla każdego, niezależnie
+        od miejsca zamieszkania.
+      </p>
+    </div>
+  </div>
+
+  <div class="turnus-grid">
+    <div class="turnus-card">
+      <span class="turnus-tag">Kardiologia</span>
+      <div class="turnus-name">Turnus kardiologiczny</div>
+      <div class="turnus-desc">
+        Program dla osób po incydentach sercowo-naczyniowych lub z podwyższonym ryzykiem.
+        Aktywność fizyczna nadzorowana kardiologicznie, dieta i terapie regeneracyjne
+        wspierające pracę serca. Realizowany we współpracy z MOL.
+      </div>
+    </div>
+    <div class="turnus-card">
+      <span class="turnus-tag">Onkologia</span>
+      <div class="turnus-name">Rekonwalescencja po leczeniu onkologicznym</div>
+      <div class="turnus-desc">
+        Wsparcie dla pacjentów po chemioterapii, radioterapii lub zabiegach chirurgicznych.
+        Fizjoterapia onkologiczna, praca z limfatycznym układem chłonnym, wsparcie
+        psychologiczne i żywieniowe.
+      </div>
+    </div>
+    <div class="turnus-card">
+      <span class="turnus-tag">Seniorzy</span>
+      <div class="turnus-name">Program przeciwspadkowy dla seniorów</div>
+      <div class="turnus-desc">
+        Trening równowagi, siły mięśniowej i koordynacji. Ocena ryzyka upadków,
+        ćwiczenia propriocepcji. Jeden z najlepiej udokumentowanych programów
+        przedłużających samodzielność życia.
+      </div>
+    </div>
+    <div class="turnus-card">
+      <span class="turnus-tag">Metabolizm</span>
+      <div class="turnus-name">Turnus metaboliczny i redukcja masy ciała</div>
+      <div class="turnus-desc">
+        Program oparty na diagnostyce metabolicznej, nie na kaloriach. Indywidualny
+        protokół żywieniowy, aktywność fizyczna i terapie wspierające redukcję
+        tkanki tłuszczowej przy zachowaniu masy mięśniowej.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OTWARTY DOSTĘP ═══ -->
+<section class="open-access">
+  <div class="open-access-inner">
+    <div>
+      <p class="section-label">Dostęp zewnętrzny</p>
+      <h2 class="section-title">COL jest otwarte<br>dla <em>każdego</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-body" style="margin-bottom:0">
+        Nie musisz być mieszkańcem obiektu serwisowanego Originway, aby korzystać
+        z centrum. COL działa na zasadzie karty dostępu — tak jak nowoczesna
+        placówka zdrowotna w Twoim sąsiedztwie. Możesz wejść z własnym planem
+        zdrowotnym MOL lub skorzystać z naszych programów wstępnych.
+      </p>
+    </div>
+    <div class="access-cards">
+      <div class="access-card">
+        <div class="access-card-title">Karta dostępu indywidualna</div>
+        <div class="access-card-text">
+          Nieograniczony dostęp do przestrzeni COL w wybranym abonamencie.
+          Możliwość powiązania z programem MOL w dowolnym momencie.
+        </div>
+      </div>
+      <div class="access-card">
+        <div class="access-card-title">Program z diagnostyką MOL</div>
+        <div class="access-card-text">
+          Pełna diagnostyka + indywidualny plan + realizacja w COL.
+          Rekomendowany pakiet startowy dla każdej osoby dbającej o zdrowie.
+        </div>
+      </div>
+      <div class="access-card">
+        <div class="access-card-title">Turnus pobytowy</div>
+        <div class="access-card-text">
+          Intensywny program 7–21 dni w partnerskim obiekcie.
+          Wszystko wliczone — diagnostyka, zakwaterowanie, posiłki, terapie.
+        </div>
+      </div>
+      <div class="access-card">
+        <div class="access-card-title">Firmowe programy zdrowotne</div>
+        <div class="access-card-text">
+          Grupowe programy dla firm i instytucji. Profilaktyka chorób
+          cywilizacyjnych i wsparcie zdrowia pracowników oparte na danych.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <p class="section-label">Następny krok</p>
+  <h2 class="section-title">Zacznij od diagnozy.<br><em>Resztą zajmiemy się razem.</em></h2>
+  <p class="section-body">
+    Umów się na wstępną konsultację z zespołem MOL lub zapytaj o dostęp do
+    najbliższego Centrum Originway Longevity. Bez zobowiązań.
+  </p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-primary">
+      Umów konsultację MOL
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#" class="btn-outline">
+      Znajdź centrum w pobliżu
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER NOTE ═══ -->
+<div class="footer-note">
+  <span>© 2024 Originway Longevity Living</span>
+  <span>Centrum Originway Longevity — zakładka strony www</span>
+  <span>Dokument wewnętrzny</span>
+</div>
+
+</body>
+</html>
